@@ -24,12 +24,11 @@ export default function Header({ scrolled }: HeaderProps) {
 
   return (
     <header
-      className={`fixed top-4 left-4 right-4 z-50 transition-all duration-300 mx-auto max-w-6xl ${
+      className={`fixed top-4 left-2 right-2 z-50 transition-all duration-300 mx-auto max-w-[95%] md:max-w-7xl ${
         scrolled
-          ? "bg-card/90 backdrop-blur-md border border-border/50 shadow-lg"
-          : "bg-card/80 backdrop-blur-md border border-border/30 shadow-md"
-      } rounded-full`}
-      style={{ left: "50%", transform: "translateX(-50%)" }}
+          ? "md:bg-card/90 md:backdrop-blur-md md:border md:border-border/50 md:shadow-lg bg-white"
+          : "md:bg-card/80 md:backdrop-blur-md md:border md:border-border/30 md:shadow-md bg-white/95"
+      } rounded-md md:rounded-full`}
     >
       <div className="px-6 md:px-8 flex items-center justify-between h-16">
         <Link href="#hero" className="flex items-center gap-2 flex-shrink-0">
@@ -70,7 +69,7 @@ export default function Header({ scrolled }: HeaderProps) {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-card/95 backdrop-blur-md border-t border-border/50 rounded-b-3xl">
+        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-border/50 rounded-none w-full">
           <div className="px-6 py-4 flex flex-col gap-3">
             {navLinks.map((link) => (
               <a

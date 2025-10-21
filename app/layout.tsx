@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Sora, Outfit } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+import Preloader from "@/components/preloader"
 
 const _sora = Sora({ subsets: ["latin"], variable: "--font-sans" })
 const _outfit = Outfit({ subsets: ["latin"], variable: "--font-display" })
@@ -71,6 +72,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${_sora.variable} ${_outfit.variable} font-sans antialiased bg-background text-foreground`}>
+        <Preloader />
         {children}
         <Analytics />
       </body>
